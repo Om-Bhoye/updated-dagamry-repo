@@ -106,21 +106,19 @@ export default function Events() {
                     display: 'flex',
                     alignItems: 'stretch',
                     gap: '0',
-                    boxShadow: '0 2px 12px rgba(0, 0, 0, 0.08)',
-                    border: '1px solid #e5e7eb',
+                    boxShadow: '4px 4px 10px rgba(0,0,0,0.07), -3px -3px 8px rgba(255,255,255,0.9)',
+                    border: 'none',
                     transition: 'all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
                     overflow: 'hidden',
                     flexWrap: 'wrap'
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = 'translateY(-4px)';
-                    e.currentTarget.style.boxShadow = '0 12px 32px rgba(0, 0, 0, 0.15)';
-                    e.currentTarget.style.borderColor = '#000000';
+                    e.currentTarget.style.transform = 'translateY(-6px)';
+                    e.currentTarget.style.boxShadow = '12px 12px 28px #b8bac0, -6px -6px 20px #ffffff';
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.transform = 'translateY(0)';
-                    e.currentTarget.style.boxShadow = '0 2px 12px rgba(0, 0, 0, 0.08)';
-                    e.currentTarget.style.borderColor = '#e5e7eb';
+                    e.currentTarget.style.boxShadow = '4px 4px 10px rgba(0,0,0,0.07), -3px -3px 8px rgba(255,255,255,0.9)';
                   }}
                 >
                   <div style={{

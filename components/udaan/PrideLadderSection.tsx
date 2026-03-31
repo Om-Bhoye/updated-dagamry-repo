@@ -297,11 +297,10 @@ export default function PrideLadderSection() {
         {/* ── PRINCIPLE STATEMENT (DESKTOP) ── */}
         <FadeUp delay={0} style={{ marginBottom: 48 }}>
           <motion.div
-            className="pride-ladder-intro-cards hidden md:block"
+            className="pride-ladder-intro-cards max-md:hidden md:grid"
             whileHover={{ scale: 1.006 }}
             transition={{ type: "spring", stiffness: 180, damping: 24 }}
             style={{
-              display: "grid",
               gridTemplateColumns: "1fr 1fr",
               gap: 2,
               borderRadius: 20,
@@ -790,13 +789,12 @@ export default function PrideLadderSection() {
         </div>
 
         {/* ── CLOSING STATEMENT (DESKTOP) ── */}
-        <FadeUp delay={0.1}>
+        <FadeUp delay={0.1} style={{ marginBottom: 48 }}>
           <motion.div
-            className="pride-ladder-bottom-line-desktop"
+            className="pride-ladder-bottom-line-desktop max-md:hidden md:grid"
             whileHover={{ scale: 1.005 }}
             transition={{ type: "spring", stiffness: 180, damping: 22 }}
             style={{
-              display: "grid",
               gridTemplateColumns: "1fr 1fr",
               gap: 2, borderRadius: 20, overflow: "hidden",
               border: "1px solid #e2e2ee",

@@ -87,23 +87,22 @@ export default function Skills() {
                   data-cycle={cardCycle}
                   data-visible={isVisible}
                   style={{
-                    background: '#fafafa',
-                    borderRadius: '12px',
+                    background: '#ffffff',
+                    borderRadius: '16px',
                     padding: '20px 24px',
-                    border: '1px solid #f0f0f0',
+                    border: 'none',
+                    boxShadow: '4px 4px 10px rgba(0,0,0,0.07), -3px -3px 8px rgba(255,255,255,0.9)',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '12px',
                     transition: 'all 0.3s ease'
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.background = 'linear-gradient(135deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.03) 100%)';
-                    e.currentTarget.style.borderColor = '#000000';
+                    e.currentTarget.style.boxShadow = 'inset 3px 3px 8px rgba(0,0,0,0.07), inset -2px -2px 6px rgba(255,255,255,0.9)';
                     e.currentTarget.style.transform = 'translateY(-2px)';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = '#fafafa';
-                    e.currentTarget.style.borderColor = '#f0f0f0';
+                    e.currentTarget.style.boxShadow = '4px 4px 10px rgba(0,0,0,0.07), -3px -3px 8px rgba(255,255,255,0.9)';
                     e.currentTarget.style.transform = 'translateY(0)';
                   }}
                 >

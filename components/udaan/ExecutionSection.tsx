@@ -2,7 +2,6 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import ExecutionCardsSlider from "./ExecutionCardsSlider";
-import MarketStatsSlider from "./MarketStatsSlider";
 import WhyThisMattersSlider from "./WhyThisMattersSlider";
 import BottomCardsSlider from "./BottomCardsSlider";
 
@@ -90,7 +89,6 @@ export default function ExecutionSection() {
 
           {/* LEFT — massive typographic statement */}
           <motion.div
-            className="execution-left-text"
             initial={{ opacity: 0, y: 36 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.85, delay: 0.08, ease }}
@@ -140,15 +138,16 @@ export default function ExecutionSection() {
           </motion.div>
 
           {/* RIGHT — two stacked content blocks */}
-          <div className="execution-cards-desktop" style={{ display: "flex", flexDirection: "column", gap: 2, paddingTop: 8 }}>
+          
+          {/* Mobile Slider - Only visible on mobile */}
+          <div className="force-mobile-only" style={{ width: "100%" }}>
+            <ExecutionCardsSlider />
+          </div>
 
-            {/* Mobile Slider */}
-            <div className="execution-cards-mobile" style={{ display: 'none' }}>
-              <ExecutionCardsSlider />
-            </div>
+          {/* Desktop Content Blocks - Only visible on desktop */}
+          <div className="force-desktop-flex" style={{ width: "100%", gap: 8, paddingTop: 8 }}>
 
             {/* Block A — Execution Over Theory */}
-            <div className="desktop-content-block">
             <ContentBlock
               delay={0.2}
               number="A"
@@ -169,10 +168,8 @@ export default function ExecutionSection() {
                 </div>
               }
             />
-            </div>
 
             {/* Block B — Not passive learning */}
-            <div className="desktop-content-block">
             <ContentBlock
               delay={0.3}
               number="B"
@@ -191,29 +188,28 @@ export default function ExecutionSection() {
                 </p>
               }
             />
-            </div>
           </div>
         </div>
 
         {/* ── MARKET REALITY STRIP ── */}
         {/* Mobile Why This Matters Slider */}
-        <div className="block md:hidden mb-12">
+        <div className="force-mobile-only" style={{ width: "100%", marginBottom: "3rem" }}>
           <WhyThisMattersSlider />
         </div>
 
         {/* Desktop Market Strip */}
-        <div className="hidden md:block">
+        <div className="force-desktop-block" style={{ width: "100%" }}>
           <MarketStrip inView={inView} />
         </div>
 
         {/* ── CLOSING MANIFESTO ── */}
         {/* Mobile Bottom Cards Slider */}
-        <div className="block md:hidden">
+        <div className="force-mobile-only" style={{ width: "100%" }}>
           <BottomCardsSlider />
         </div>
 
         {/* Desktop Closing Manifesto */}
-        <div className="hidden md:block">
+        <div className="force-desktop-block" style={{ width: "100%" }}>
           <ClosingManifesto inView={inView} />
         </div>
 
@@ -222,6 +218,21 @@ export default function ExecutionSection() {
 
     {/* Mobile CSS Overhaul */}
     <style jsx>{`
+      /* BRUTE-FORCE VISIBILITY CONTROL */
+      /* FOR MOBILE SCREENS (Under 768px) */
+      @media (max-width: 767px) {
+        .force-mobile-only { display: block !important; }
+        .force-desktop-flex { display: none !important; }
+        .force-desktop-block { display: none !important; }
+      }
+
+      /* FOR DESKTOP SCREENS (768px and up) */
+      @media (min-width: 768px) {
+        .force-mobile-only { display: none !important; }
+        .force-desktop-flex { display: flex !important; flex-direction: column !important; }
+        .force-desktop-block { display: block !important; }
+      }
+
       @media (max-width: 768px) {
         /* Section padding reduction */
         section {
@@ -258,15 +269,9 @@ export default function ExecutionSection() {
           max-width: 100% !important;
         }
 
-        /* TASK 1: Hide duplicate desktop A/B cards */
-        .desktop-content-block {
-          display: none !important;
-        }
-
-        /* Show mobile slider for A/B cards */
-        .execution-cards-mobile {
-          display: block !important;
-        }
+        /* Mobile slider and desktop cards now handled by Tailwind classes */
+        /* block md:hidden for mobile slider */
+        /* hidden md:block for desktop cards */
 
         /* Responsive visibility now handled by Tailwind classes (hidden md:block / block md:hidden) */
       }
@@ -371,7 +376,6 @@ function MarketStrip({ inView }: { inView: boolean }) {
 
   return (
     <motion.div
-      className="market-strip"
       initial={{ opacity: 0, y: 28 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.8, delay: 0.4, ease }}
@@ -386,7 +390,7 @@ function MarketStrip({ inView }: { inView: boolean }) {
       }}
     >
       {/* Label panel */}
-      <div className="market-strip-label" style={{
+      <div style={{
         padding: "clamp(28px, 3vw, 44px)",
         background: "#0a0a0f",
         display: "flex", flexDirection: "column", justifyContent: "center",
@@ -405,16 +409,10 @@ function MarketStrip({ inView }: { inView: boolean }) {
         }} />
       </div>
 
-      {/* Mobile Stats Slider */}
-      <div className="market-strip-stats-mobile" style={{ display: 'none' }}>
-        <MarketStatsSlider />
-      </div>
-
       {/* Two stat panels */}
       {stats.map((s, i) => (
         <div
           key={i}
-          className="market-strip-stat-desktop"
           style={{
             padding: "clamp(28px, 3vw, 44px)",
             borderRight: i === 0 ? "1px solid rgba(0,0,10,0.07)" : "none",
@@ -455,7 +453,6 @@ function MarketStrip({ inView }: { inView: boolean }) {
 function ClosingManifesto({ inView }: { inView: boolean }) {
   return (
     <motion.div
-      className="closing-manifesto"
       initial={{ opacity: 0, y: 24 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.8, delay: 0.55, ease }}

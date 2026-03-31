@@ -178,7 +178,7 @@ export default function RewardsOverview() {
             margin: '0 auto'
           }}>
             {/* DESKTOP VIEW - Grid Layout (≥768px) */}
-            {!isMobile && (
+            <div className={styles.desktopOnly}>
               <div style={{
                 background: '#ffffff',
                 border: '1px solid rgba(0, 0, 0, 0.04)',
@@ -335,10 +335,10 @@ export default function RewardsOverview() {
                 </div>
                 </div>
               </div>
-            )}
+            </div>
 
             {/* MOBILE VIEW - Cycle Loop Slider (<768px) */}
-            {isMobile && (
+            <div className={styles.mobileOnly}>
               <div style={{ padding: '0 16px' }}>
                 <MobileSlider
                   items={[
@@ -364,7 +364,7 @@ export default function RewardsOverview() {
                   autoPlayInterval={4000}
                 />
               </div>
-            )}
+            </div>
           </div>
         </div>
       </section>
@@ -414,7 +414,7 @@ export default function RewardsOverview() {
             }}>
               <div style={{ padding: '32px 36px' }}>
               {/* DESKTOP VIEW - 2 Column Grid (≥768px) */}
-              {!isMobile && (
+              <div className={styles.desktopOnly}>
                 <div style={{
                   display: 'grid',
                   gridTemplateColumns: '1fr 1fr',
@@ -596,10 +596,10 @@ export default function RewardsOverview() {
                     </div>
                   </div>
                 </div>
-              )}
+              </div>
 
               {/* MOBILE VIEW - Vertical Stack with Slider (<768px) */}
-              {isMobile && (
+              <div className={styles.mobileOnly}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
                   {/* Top: Reputation Score Dashboard (Centered) */}
                   <div style={{ textAlign: 'center' }}>
@@ -695,7 +695,7 @@ export default function RewardsOverview() {
                     />
                   </div>
                 </div>
-              )}
+              </div>
             </div>
             
             {/* Important Notice Block */}
@@ -824,7 +824,7 @@ export default function RewardsOverview() {
                 justifyContent: 'center'
               }}>
                 {/* Animated Gradient Line - Hidden on Mobile */}
-                {!isMobile && (
+                <div className={styles.desktopOnly}>
                   <div style={{
                     position: 'absolute',
                     width: '100%',
@@ -833,7 +833,7 @@ export default function RewardsOverview() {
                     borderRadius: '2px',
                     opacity: 0.6
                   }} />
-                )}
+                </div>
                 
                 {/* Burn Button */}
                 <button
@@ -920,7 +920,7 @@ export default function RewardsOverview() {
             }}>
               <div style={{ padding: '28px 24px' }}>
               {/* DESKTOP VIEW - 3 Column Grid (≥768px) */}
-              {!isMobile && (
+              <div className={styles.desktopOnly}>
                 <div className={burnToRiseStyles.burnCardsGrid} style={{
                   display: 'grid',
                   gridTemplateColumns: 'repeat(3, 1fr)',
@@ -1019,10 +1019,10 @@ export default function RewardsOverview() {
                   </p>
                 </div>
               </div>
-              )}
+              </div>
 
               {/* MOBILE VIEW - Slider (<768px) */}
-              {isMobile && (
+              <div className={styles.mobileOnly}>
                 <div className={burnToRiseStyles.burnCardsSlider}>
                   <MobileSlider
                     items={[
@@ -1052,7 +1052,7 @@ export default function RewardsOverview() {
                     autoPlayInterval={4000}
                   />
                 </div>
-              )}
+              </div>
             </div>
             
             <p style={{ 
@@ -1125,7 +1125,7 @@ export default function RewardsOverview() {
           </motion.div>
           
           {/* DESKTOP VIEW - Horizontal Layout (≥768px) */}
-          {!isMobile && (
+          <div className={styles.desktopOnly}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '30px', marginBottom: '60px', maxWidth: '1250px', margin: '0 auto 60px' }}>
               {/* Card 1: DAG Soldier */}
               <motion.div 
@@ -1318,14 +1318,14 @@ export default function RewardsOverview() {
               </div>
             </motion.div>
             </div>
-          )}
+          </div>
 
           {/* MOBILE VIEW - Cycle Loop Animation (<768px) */}
-          {isMobile && (
+          <div className={styles.mobileOnly}>
             <div style={{ maxWidth: '500px', margin: '0 auto', padding: '0 16px 60px' }}>
               <PathCycleSlider />
             </div>
-          )}
+          </div>
         </div>
       </section>
 
@@ -1358,7 +1358,7 @@ export default function RewardsOverview() {
             </p>
             
             {/* Desktop - Institutional Master Panel */}
-            {!isMobile && (
+            <div className={styles.desktopOnly}>
             <div className={grantsStyles.grantsPanel} style={{
               background: '#ffffff',
               border: '1px solid rgba(0, 0, 0, 0.04)',
@@ -1514,10 +1514,10 @@ export default function RewardsOverview() {
               </div>
               </div>
             </div>
-            )}
+            </div>
 
             {/* Mobile - Slider */}
-            {isMobile && (
+            <div className={styles.mobileOnly}>
               <div className={grantsStyles.grantsMobileSlider}>
                 <MobileSlider
                   items={[
@@ -1543,7 +1543,7 @@ export default function RewardsOverview() {
                   autoPlayInterval={5000}
                 />
               </div>
-            )}
+            </div>
           </div>
         </div>
       </section>

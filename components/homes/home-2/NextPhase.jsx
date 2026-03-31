@@ -20,7 +20,7 @@ export default function NextPhase() {
   }, []);
   return (
     <section className={`next-phase-section ${styles['next-phase-section'] || ''}`} style={{
-      background: '#000000',
+      background: '#1a1c2e',
       paddingTop: '80px',
       paddingBottom: '80px',
       position: 'relative',
@@ -98,9 +98,10 @@ export default function NextPhase() {
                   maxWidth: '900px',
                   margin: '0 auto 40px',
                   padding: '32px',
-                  background: 'rgba(255, 255, 255, 0.1)',
+                  background: 'rgba(255, 255, 255, 0.05)',
                   borderRadius: '16px',
-                  border: '1px solid rgba(255, 255, 255, 0.2)',
+                  border: 'none',
+                  boxShadow: '4px 4px 12px rgba(0,0,0,0.3), -2px -2px 8px rgba(255,255,255,0.05)',
                   backdropFilter: 'blur(10px)'
                 }}
               >
@@ -135,26 +136,24 @@ export default function NextPhase() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '10px',
-                  padding: '16px 40px',
+                  padding: '18px 44px',
                   background: '#ffffff',
                   color: '#000000',
-                  borderRadius: '8px',
+                  borderRadius: '12px',
                   fontWeight: '700',
                   fontSize: '17px',
                   transition: 'all 0.3s ease',
                   border: 'none',
                   cursor: 'pointer',
-                  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.15)'
+                  boxShadow: '6px 6px 16px rgba(0,0,0,0.09), -4px -4px 12px rgba(255,255,255,0.9)'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-3px)';
-                  e.currentTarget.style.boxShadow = '0 12px 32px rgba(0, 0, 0, 0.2)';
-                  e.currentTarget.style.background = '#f5f3ff';
+                  e.currentTarget.style.transform = 'translateY(-4px)';
+                  e.currentTarget.style.boxShadow = '8px 8px 20px rgba(0,0,0,0.12), -6px -6px 16px rgba(255,255,255,0.95)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.15)';
-                  e.currentTarget.style.background = '#ffffff';
+                  e.currentTarget.style.boxShadow = '6px 6px 16px rgba(0,0,0,0.09), -4px -4px 12px rgba(255,255,255,0.9)';
                 }}
               >
                 {userCountry ? `Join DAG Army in ${userCountry}` : 'Join DAG Army'}

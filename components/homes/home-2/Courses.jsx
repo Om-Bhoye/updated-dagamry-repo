@@ -144,10 +144,10 @@ const ProgressiveInfoCards = () => {
             className="info-card"
             style={{
               display: activeCard === card.id ? 'flex' : 'none',
-              background: '#fff',
+              background: '#ffffff',
               borderRadius: '16px',
-              boxShadow: '0 2px 12px rgba(0, 0, 0, 0.08)',
-              border: '1px solid #e5e7eb',
+              boxShadow: '4px 4px 10px rgba(0,0,0,0.07), -3px -3px 8px rgba(255,255,255,0.9)',
+              border: 'none',
               flexDirection: 'column'
             }}
           >

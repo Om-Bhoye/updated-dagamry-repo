@@ -141,12 +141,15 @@ export default function Hero() {
           }
           .udaan-manifesto {
             order: 3 !important;
-            text-align: left !important;
+            text-align: right !important;
             width: 100% !important;
           }
           .udaan-manifesto p {
             font-size: 11px !important;
             line-height: 1.5 !important;
+          }
+          .udaan-manifesto div {
+            text-align: right !important;
           }
           .udaan-stats-grid {
             display: grid !important;
@@ -184,15 +187,32 @@ export default function Hero() {
           .udaan-stat-item {
             padding: 0 12px !important;
           }
+          /* UDAAN Title - Scale down for mobile to prevent overflow */
+          .udaan-title-text {
+            font-size: 72px !important;
+            letter-spacing: 0.08em !important;
+          }
+          /* Plane icon - Scale down for mobile */
+          .udaan-plane-icon {
+            height: 24px !important;
+          }
+        }
+        @media (max-width: 390px) {
+          .udaan-title-text {
+            font-size: 64px !important;
+            letter-spacing: 0.06em !important;
+          }
+          .udaan-plane-icon {
+            height: 20px !important;
+          }
         }
         @media (max-width: 375px) {
-          .udaan-mission-manifesto-grid {
-            padding-left: 12px !important;
-            padding-right: 12px !important;
+          .udaan-title-text {
+            font-size: 58px !important;
+            letter-spacing: 0.05em !important;
           }
-          .udaan-mission p,
-          .udaan-manifesto p {
-            font-size: 10.5px !important;
+          .udaan-plane-icon {
+            height: 18px !important;
           }
         }
       `}</style>
@@ -291,14 +311,15 @@ export default function Hero() {
             <div style={{ position: "relative", display: "inline-block" }}>
               <motion.div
                 ref={textRef}
+                className="udaan-title-text"
                 initial={{ y: "100%", opacity: 0 }}
                 animate={{ y: "0%", opacity: 1 }}
                 transition={{ duration: 0.9, delay: 0.22, ease }}
                 style={{
                   fontFamily: "'Nasalization', sans-serif",
                   fontWeight: 400,
-                  fontSize: "clamp(80px, 14vw, 200px)",
-                  letterSpacing: "0.12em",
+                  fontSize: isMobile ? "60px" : "clamp(80px, 14vw, 200px)",
+                  letterSpacing: isMobile ? "0.06em" : "0.12em",
                   lineHeight: 0.92,
                   color: "#0a0a0f",
                   display: "block",
@@ -326,6 +347,7 @@ export default function Hero() {
                 <motion.img
                   src="/images/icons8-plane-100.png"
                   alt=""
+                  className="udaan-plane-icon"
                   initial={{ x: 0 }}
                   animate={{ x: textWidth }}
                   transition={{ duration: 2.0, delay: 0.9, ease }}
@@ -334,7 +356,7 @@ export default function Hero() {
                     top: "50%",
                     left: 0,
                     translateY: "-50%",
-                    height: "clamp(28px, 4vw, 58px)",
+                    height: isMobile ? "20px" : "clamp(28px, 4vw, 58px)",
                     width: "auto",
                     display: "block",
                     pointerEvents: "none",
@@ -392,17 +414,18 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.68, ease }}
             className="udaan-mission-manifesto-grid"
             style={{
-              display: "grid",
-              gridTemplateColumns: "1fr auto 1fr",
+              display: isMobile ? "flex" : "grid",
+              flexDirection: isMobile ? "column" : undefined,
+              gridTemplateColumns: isMobile ? undefined : "1fr auto 1fr",
               alignItems: "start",
-              gap: "clamp(32px, 4vw, 64px)",
+              gap: isMobile ? "24px" : "clamp(32px, 4vw, 64px)",
               paddingTop: "clamp(32px, 4vh, 48px)",
               borderTop: "1px solid rgba(0,0,10,0.07)",
               textAlign: "left",
             }}
           >
             {/* Left: Mission */}
-            <div className="udaan-mission">
+            <div className="udaan-mission" style={isMobile ? { textAlign: "left", width: "100%" } : {}}>
               <div style={{
                 fontSize: 10, fontWeight: 600, letterSpacing: "0.18em",
                 textTransform: "uppercase", color: "#a0a0c0",
@@ -423,7 +446,7 @@ export default function Hero() {
             </div>
 
             {/* Center: CTA */}
-            <div className="udaan-cta" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, paddingTop: 28 }}>
+            <div className="udaan-cta" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, paddingTop: isMobile ? 0 : 28, width: isMobile ? "100%" : "auto" }}>
               <motion.button
                 onClick={() => window.dispatchEvent(new CustomEvent("dagarmy:open-signin"))}
                 whileHover={{ scale: 1.04, boxShadow: "0 20px 56px rgba(99,102,241,0.38)" }}
@@ -454,7 +477,7 @@ export default function Hero() {
             </div>
 
             {/* Right: Manifesto */}
-            <div className="udaan-manifesto">
+            <div className="udaan-manifesto" style={isMobile ? { textAlign: "right", width: "100%" } : {}}>
               <div style={{
                 fontSize: 10, fontWeight: 600, letterSpacing: "0.18em",
                 textTransform: "uppercase", color: "#a0a0c0",

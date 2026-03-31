@@ -1,6 +1,6 @@
 "use client";
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 import SoldierIntroCardsSlider from "./SoldierIntroCardsSlider";
 import SoldierTransitionSlider from "./SoldierTransitionSlider";
 import SoldierProgressStepsSlider from "./SoldierProgressStepsSlider";
@@ -19,6 +19,27 @@ const gradBg = "linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)";
 export default function SoldierSection() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
+  const [isMobile, setIsMobile] = useState(false);
+  const [activeProgressIndex, setActiveProgressIndex] = useState(0);
+
+  // Detect mobile screen
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  // Cycle through progress cards every 3 seconds on mobile
+  useEffect(() => {
+    if (!isMobile) return;
+    const interval = setInterval(() => {
+      setActiveProgressIndex((prev) => (prev + 1) % 4);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [isMobile]);
 
   const fadeUp = (delay = 0) => ({
     initial: { opacity: 0, y: 30 },
@@ -62,28 +83,28 @@ export default function SoldierSection() {
         }} />
 
         <div className="wrap" style={{ paddingTop: 72, paddingBottom: 72 }}>
-          <div style={{
-            display: "grid",
+          <div className="flex max-md:flex-col max-md:items-center max-md:justify-center max-md:gap-6 md:grid" style={{
             gridTemplateColumns: "auto 1fr auto",
             gap: "0 56px",
             alignItems: "center",
           }}>
             {/* Badge */}
-            <div style={{ position: "relative" }}>
+            <div className="hero-logo-wrapper" style={{ position: "relative", zIndex: 50, minHeight: 128, minWidth: 128, display: "flex", justifyContent: "center" }}>
               <div style={{
                 position: "absolute", inset: -12,
                 background: "radial-gradient(circle, rgba(99,102,241,0.25) 0%, transparent 70%)",
                 borderRadius: "50%",
               }} />
               <img
-                src="/images/badges/dag-soldier.svg"
+                className="hero-logo-img"
+                src="/images/dagbadges/DAG%20SOLDIER.svg"
                 alt="DAG Soldier Badge"
-                style={{ width: 160, height: 160, objectFit: "contain", position: "relative", zIndex: 1, filter: "drop-shadow(0 8px 32px rgba(99,102,241,0.35))" }}
+                style={{ objectFit: "contain", position: "relative", zIndex: 1, filter: "drop-shadow(0 8px 32px rgba(99,102,241,0.35))" }}
               />
             </div>
 
             {/* Headline */}
-            <div>
+            <div className="max-md:text-center max-md:flex max-md:flex-col max-md:items-center">
               <div className="soldier-hero-tag" style={{
                 display: "inline-flex", alignItems: "center", gap: 8,
                 background: "rgba(99,102,241,0.15)",
@@ -121,10 +142,9 @@ export default function SoldierSection() {
             </div>
 
             {/* Right stat block */}
-            <div className="soldier-hero-stats hidden md:flex" style={{
+            <div className="hide-hero-stats-mobile md:flex" style={{
               borderLeft: "1px solid rgba(255,255,255,0.08)",
               paddingLeft: 48,
-              display: "flex",
               flexDirection: "column" as const,
               gap: 24,
             }}>
@@ -164,13 +184,12 @@ export default function SoldierSection() {
           {/* A: Identity — spans 2 cols */}
           <motion.div
             {...fadeUp(0.1)}
-            className="soldier-card-a hidden md:flex"
+            className="soldier-card-a max-md:hidden hidden md:flex"
             style={{
               gridColumn: "1 / 3",
               background: "#f8f8fb",
               borderRadius: 20,
               padding: "40px 44px",
-              display: "flex",
               flexDirection: "column" as const,
               justifyContent: "space-between",
             }}
@@ -200,7 +219,7 @@ export default function SoldierSection() {
             {/* B: Mindset shift — 1 col, light */}
             <motion.div
               {...fadeUp(0.15)}
-              className="soldier-card-b hidden md:flex"
+              className="soldier-card-b max-md:hidden hidden md:flex"
               style={{
                 gridColumn: "3 / 4",
                 background: "linear-gradient(145deg, #f0f0ff 0%, #eae8ff 100%)",
@@ -209,7 +228,6 @@ export default function SoldierSection() {
                 padding: "40px 36px",
                 position: "relative",
                 overflow: "hidden",
-                display: "flex",
                 flexDirection: "column" as const,
                 justifyContent: "space-between",
                 gap: 24,
@@ -397,17 +415,17 @@ export default function SoldierSection() {
               background: "#fff",
               border: "1px solid rgba(12,12,20,0.09)",
               borderRadius: 20,
-              padding: "52px 56px",
-              display: "grid",
-              gridTemplateColumns: "1fr 1px 2fr",
-              gap: "0 56px",
-              alignItems: "center",
+              padding: isMobile ? "32px 24px" : "40px 44px",
               position: "relative",
+              display: "flex",
+              flexDirection: "column" as const,
+              justifyContent: "center",
+              alignItems: isMobile ? "center" : "flex-start",
               overflow: "hidden",
             }}
           >
             {/* Ghost watermark */}
-            <div style={{
+            <div className="soldier-progress-watermark" style={{
               position: "absolute", right: 0, top: "50%", transform: "translateY(-50%)",
               fontFamily: "Nasalization, sans-serif",
               fontSize: "clamp(80px, 12vw, 160px)",
@@ -416,24 +434,96 @@ export default function SoldierSection() {
               userSelect: "none", pointerEvents: "none", letterSpacing: "-0.04em",
             }}>PROGRESS</div>
 
-            {/* Label */}
-            <div>
+            {/* Top Block: Static Text - Centered on mobile */}
+            <div style={{ 
+              textAlign: isMobile ? "center" : "left",
+              width: "100%",
+              marginBottom: isMobile ? 28 : 32,
+            }}>
               <div style={{
-                fontSize: 11, fontWeight: 700, letterSpacing: "0.14em",
+                fontSize: 11, fontWeight: 700, letterSpacing: "0.12em",
                 textTransform: "uppercase" as const, color: "#9494aa", marginBottom: 16,
               }}>Progress Over Comfort</div>
-              <p style={{ fontSize: 15, lineHeight: 1.7, color: "#5a5a72", marginBottom: 0 }}>
-                Inside this ecosystem, comfort is not rewarded. <span style={grad}>Progress is.</span>
+
+              <p style={{ fontSize: isMobile ? 16 : 18, fontWeight: 800, color: "#0c0c14", lineHeight: 1.5, marginBottom: 0 }}>
+                Inside this ecosystem, comfort is not rewarded.{" "}
+                <span style={grad}>Progress is.</span>
               </p>
             </div>
 
-            {/* Divider */}
-            <div style={{ width: 1, height: "100%", background: "rgba(12,12,20,0.08)", alignSelf: "stretch" }} />
-
-            {/* Progress Steps Slider - All Screen Sizes */}
-            <div className="soldier-progress-slider">
-              <SoldierProgressStepsSlider />
-            </div>
+            {/* Bottom Block: Animated Phase Cards */}
+            {isMobile ? (
+              <div style={{ 
+                width: "100%", 
+                display: "flex", 
+                flexDirection: "column", 
+                alignItems: "center",
+                minHeight: "160px",
+                position: "relative",
+              }}>
+                <AnimatePresence mode="wait">
+                  {(() => {
+                    const phases = [
+                      { num: "01", label: "Learn the system", desc: "Understand the DAG ecosystem" },
+                      { num: "02", label: "Build foundations", desc: "Core AI skills and mindset" },
+                      { num: "03", label: "Prepare for execution", desc: "Ready to move to action" },
+                      { num: "04", label: "Advance to Lieutenant", desc: "Earn your execution rank" },
+                    ];
+                    const item = phases[activeProgressIndex];
+                    return (
+                      <motion.div
+                        key={activeProgressIndex}
+                        initial={{ opacity: 0, y: -20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 20 }}
+                        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                        style={{
+                          background: "linear-gradient(145deg, #f8f8fb 0%, #f2f2fa 100%)",
+                          border: "1px solid rgba(99,102,241,0.12)",
+                          borderRadius: 14,
+                          padding: "24px 28px",
+                          textAlign: "center",
+                          width: "100%",
+                          maxWidth: "320px",
+                        }}
+                      >
+                        <div style={{
+                          fontFamily: "Nasalization, sans-serif",
+                          fontSize: 16, fontWeight: 700,
+                          ...grad, marginBottom: 12,
+                        }}>{item.num}</div>
+                        <div style={{ fontSize: 16, fontWeight: 800, color: "#0c0c14", lineHeight: 1.3, marginBottom: 8 }}>{item.label}</div>
+                        <div style={{ fontSize: 13, fontWeight: 400, color: "#9494aa", lineHeight: 1.5 }}>{item.desc}</div>
+                      </motion.div>
+                    );
+                  })()}
+                </AnimatePresence>
+              </div>
+            ) : (
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 12, width: "100%" }}>
+                {[
+                  { num: "01", label: "Learn the system", desc: "Understand the DAG ecosystem" },
+                  { num: "02", label: "Build foundations", desc: "Core AI skills and mindset" },
+                  { num: "03", label: "Prepare for execution", desc: "Ready to move to action" },
+                  { num: "04", label: "Advance to Lieutenant", desc: "Earn your execution rank" },
+                ].map((item) => (
+                  <div key={item.num} style={{
+                    background: "linear-gradient(145deg, #f8f8fb 0%, #f2f2fa 100%)",
+                    border: "1px solid rgba(99,102,241,0.12)",
+                    borderRadius: 14,
+                    padding: "20px 20px 22px",
+                  }}>
+                    <div style={{
+                      fontFamily: "Nasalization, sans-serif",
+                      fontSize: 13, fontWeight: 700,
+                      ...grad, marginBottom: 10,
+                    }}>{item.num}</div>
+                    <div style={{ fontSize: 14, fontWeight: 800, color: "#0c0c14", lineHeight: 1.3, marginBottom: 6 }}>{item.label}</div>
+                    <div style={{ fontSize: 12, fontWeight: 400, color: "#9494aa", lineHeight: 1.5 }}>{item.desc}</div>
+                  </div>
+                ))}
+              </div>
+            )}
           </motion.div>
 
         {/* ── CLOSING LINE ── */}
@@ -483,17 +573,8 @@ export default function SoldierSection() {
             padding-bottom: 48px !important;
           }
 
-          /* Hero grid - stack vertically */
-          section > div:first-child .wrap > div {
-            grid-template-columns: 1fr !important;
-            gap: 32px !important;
-            text-align: center !important;
-          }
-
-          /* Badge - center on mobile */
-          section > div:first-child .wrap > div > div:first-child {
-            justify-self: center !important;
-          }
+          /* Hero layout now handled by Tailwind flex classes */
+          /* Removed grid-template-columns override since we're using flex on mobile */
 
           /* Hero title - reduce font size */
           .soldier-hero-title {
@@ -513,18 +594,29 @@ export default function SoldierSection() {
             display: block !important;
           }
 
-          /* Hide desktop intro cards A and B on mobile */
+          /* Hide desktop intro cards A and B on mobile - ULTRA AGGRESSIVE */
+          section .soldier-bento-grid .soldier-card-a,
+          section .soldier-bento-grid .soldier-card-b,
+          section div.soldier-card-a,
+          section div.soldier-card-b,
           .soldier-card-a,
           .soldier-card-b {
             display: none !important;
             visibility: hidden !important;
             height: 0 !important;
+            width: 0 !important;
             max-height: 0 !important;
+            max-width: 0 !important;
             overflow: hidden !important;
             opacity: 0 !important;
             pointer-events: none !important;
             position: absolute !important;
             left: -9999px !important;
+            top: -9999px !important;
+            z-index: -9999 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
           }
 
           /* TASK 3: What the Soldier Phase Builds - Full Width Static */
@@ -598,42 +690,15 @@ export default function SoldierSection() {
             box-sizing: border-box !important;
           }
 
-          .soldier-progress-strip > div:first-child {
+          /* Hide ghost watermark on mobile */
+          .soldier-progress-watermark {
             display: none !important;
           }
 
-          .soldier-progress-strip > div:nth-child(2) {
-            text-align: left !important;
-            padding: 0 !important;
-            width: 100% !important;
-            box-sizing: border-box !important;
-          }
 
-          .soldier-progress-strip > div:nth-child(2) > div {
-            font-size: 9px !important;
-            margin-bottom: 10px !important;
-            text-align: left !important;
-            letter-spacing: 0.12em !important;
-          }
-
-          .soldier-progress-strip > div:nth-child(2) > p {
-            font-size: 12px !important;
-            line-height: 1.7 !important;
-            text-align: left !important;
-            word-wrap: break-word !important;
-            white-space: normal !important;
-            margin: 0 !important;
-            max-width: 100% !important;
-          }
-
-          .soldier-progress-strip > div:nth-child(3) {
+          /* Hide divider on mobile */
+          .soldier-progress-divider {
             display: none !important;
-          }
-
-          /* Progress slider on mobile */
-          .soldier-progress-slider {
-            width: 100% !important;
-            box-sizing: border-box !important;
           }
 
           /* Closing Banner */
@@ -646,6 +711,56 @@ export default function SoldierSection() {
           .soldier-closing-banner p {
             font-size: 16px !important;
             line-height: 1.5 !important;
+          }
+        }
+
+        /* Mobile View */
+        @media (max-width: 767px) {
+          .hero-logo-wrapper {
+            display: flex !important;
+            justify-content: center !important;
+            width: 100% !important;
+            margin-bottom: 24px !important;
+          }
+          .hero-logo-img {
+            display: block !important;
+            width: 128px !important;
+            height: 128px !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            object-fit: contain !important;
+            filter: drop-shadow(0 8px 32px rgba(99,102,241,0.35)) !important;
+          }
+          
+          /* Force hide static cards on mobile */
+          .soldier-card-a,
+          .soldier-card-b {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            height: 0 !important;
+            max-height: 0 !important;
+            overflow: hidden !important;
+          }
+        }
+
+        /* Desktop View */
+        @media (min-width: 768px) {
+          .hero-logo-img {
+            width: 160px !important;
+            height: 160px !important;
+            object-fit: contain !important;
+            filter: drop-shadow(0 8px 32px rgba(99,102,241,0.35)) !important;
+          }
+        }
+
+        /* Hide hero stats on mobile */
+        @media (max-width: 767px) {
+          .hide-hero-stats-mobile {
+            display: none !important;
+            visibility: hidden !important;
+            height: 0 !important;
+            overflow: hidden !important;
           }
         }
       `}</style>

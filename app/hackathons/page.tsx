@@ -33,18 +33,8 @@ export default function HackathonComingSoon() {
         }}
       >
 
-        {/* Main Card */}
-        <div style={{
-          maxWidth: '650px',
-          width: '100%',
-          background: '#ffffff',
-          borderRadius: '32px',
-          padding: '60px 40px',
-          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)',
-          border: '1px solid #e5e7eb',
-          textAlign: 'center',
-          position: 'relative'
-        }}>
+        {/* Main Card - Enhanced Neomorphic Design */}
+        <div className={styles.hackathonCard}>
           {/* Logo Section */}
           <div style={{
             marginBottom: '32px',
@@ -112,8 +102,8 @@ export default function HackathonComingSoon() {
             textAlign: 'left',
             marginBottom: '48px'
           }}>
-            {/* Why DAGARMY Hackathons */}
-            <div style={{ marginBottom: '40px' }}>
+            {/* Why DAGARMY Hackathons - Neomorphic Card */}
+            <div className={styles.sectionCard} style={{ marginBottom: '24px' }}>
               <h2 style={{
                 fontSize: '22px',
                 fontWeight: '700',
@@ -153,8 +143,8 @@ export default function HackathonComingSoon() {
               </p>
             </div>
 
-            {/* Auto-Rotating Content */}
-            <div className={styles.tabContent} key={activeTab}>
+            {/* Auto-Rotating Content - Neomorphic Card */}
+            <div className={`${styles.sectionCard} ${styles.tabContent}`} key={activeTab}>
               {activeTab === 0 && (
                 <div>
                   <h2>What Participants Will Build</h2>

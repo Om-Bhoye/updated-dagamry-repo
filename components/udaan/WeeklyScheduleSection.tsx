@@ -1,9 +1,8 @@
 "use client";
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import React from "react";
-import WeeklyStatsSlider from "./WeeklyStatsSlider";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -12,7 +11,7 @@ const weeks = [
     num: "01",
     week: "Week 1",
     title: "Problem Discovery",
-    subtitle: "Structured Idea Validation",
+    subtitle: "Structured Validation",
     description: "Define the right problem before building anything. Clarify users. Validate direction.",
     route: "/udaan/week-1",
   },
@@ -45,6 +44,27 @@ const weeks = [
 export default function WeeklyScheduleSection() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
+  const [isMobile, setIsMobile] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  // Detect mobile screen
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  // Cycle through stats every 3 seconds on mobile
+  useEffect(() => {
+    if (!isMobile) return;
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % 4);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [isMobile]);
 
   return (
     <section
@@ -93,7 +113,7 @@ export default function WeeklyScheduleSection() {
               marginBottom: 20,
             }}>
               <div style={{ width: 28, height: 1, background: "#6366f1" }} />
-              <span className="whitespace-nowrap" style={{
+              <span className="weekly-tag-text" style={{
                 fontSize: 11,
                 fontWeight: 700,
                 letterSpacing: "0.14em",
@@ -113,9 +133,10 @@ export default function WeeklyScheduleSection() {
               color: "#0c0c14",
               margin: 0,
             }}>
-              <span className="hidden md:inline">4 Weeks of<br /></span>
-              <span className="block md:hidden">4 Weeks of</span>
-              <span className="block whitespace-nowrap" style={{
+              <span className="weekly-heading-line1">4 Weeks of</span>
+              <br className="hidden md:block" />
+              <br className="block md:hidden" />
+              <span className="max-md:whitespace-nowrap" style={{
                 background: "linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
@@ -127,7 +148,7 @@ export default function WeeklyScheduleSection() {
           </div>
 
           {/* Right — description + stats */}
-          <div className="weekly-right-text hidden md:flex" style={{ paddingBottom: 4, flexDirection: 'column' }}>
+          <div className="weekly-right-text" style={{ paddingBottom: 4 }}>
             <p style={{
               fontFamily: "var(--font-dm, 'DM Sans', sans-serif)",
               fontSize: 16,
@@ -168,7 +189,7 @@ export default function WeeklyScheduleSection() {
         </motion.div>
 
         {/* ── Week cards ── */}
-        <div className="weekly-cards-container" style={{
+        <div style={{
           display: "grid",
           gridTemplateColumns: "repeat(4, 1fr)",
           gap: 16,
@@ -180,9 +201,8 @@ export default function WeeklyScheduleSection() {
               initial={{ opacity: 0, y: 32 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.15 + i * 0.1, ease }}
-              style={{ height: '100%' }}
             >
-              <Link href={w.route} style={{ textDecoration: "none", display: "block", height: "100%" }} className="weekly-card-link">
+              <Link href={w.route} style={{ textDecoration: "none", display: "block", height: "100%" }}>
                 <div
                   style={{
                     background: "#ffffff",
@@ -273,7 +293,7 @@ export default function WeeklyScheduleSection() {
                   <div style={{ width: 32, height: 1, background: "#e5e5f0", marginBottom: 14 }} />
 
                   {/* Description */}
-                  <p className="line-clamp-3 md:line-clamp-none" style={{
+                  <p style={{
                     fontFamily: "var(--font-dm, 'DM Sans', sans-serif)",
                     fontSize: 13.5,
                     lineHeight: 1.65,
@@ -285,7 +305,7 @@ export default function WeeklyScheduleSection() {
                   </p>
 
                   {/* Arrow link */}
-                  <div className="mt-auto" style={{
+                  <div style={{
                     display: "flex",
                     alignItems: "center",
                     gap: 6,
@@ -294,6 +314,8 @@ export default function WeeklyScheduleSection() {
                     fontWeight: 700,
                     color: "#6366f1",
                     letterSpacing: "0.02em",
+                    marginTop: "auto",
+                    whiteSpace: "nowrap",
                   }}>
                     View {w.week}
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
@@ -308,17 +330,18 @@ export default function WeeklyScheduleSection() {
 
         {/* ── Bottom architecture strip ── */}
         <motion.div
-          className="weekly-bottom-banner"
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.55, ease }}
           style={{
             background: "#0c0c14",
             borderRadius: 20,
-            padding: "36px 48px",
-            display: "grid",
-            gridTemplateColumns: "1fr 1px 1fr 1px 1fr 1px 1fr 1px 2fr",
+            padding: isMobile ? "24px 20px" : "36px 48px",
+            display: isMobile ? "flex" : "grid",
+            flexDirection: isMobile ? "column" : undefined,
+            gridTemplateColumns: isMobile ? undefined : "1fr 1px 1fr 1px 1fr 1px 1fr 1px 2fr",
             alignItems: "center",
+            gap: isMobile ? "20px" : undefined,
             overflow: "hidden",
             position: "relative",
           }}
@@ -334,77 +357,146 @@ export default function WeeklyScheduleSection() {
             pointerEvents: "none",
           }} />
 
-          {/* Mobile slider - hidden on desktop */}
-          <div className="weekly-mobile-slider" style={{ display: 'none' }}>
-            <WeeklyStatsSlider />
-          </div>
-
-          {[
-            { val: "4", label: "Defined Phases", sub: "Structured weekly progression" },
-            { val: "4", label: "Tangible Deliverables", sub: "One measurable output per week" },
-            { val: "Live", label: "Market Validation", sub: "Real user feedback before scale" },
-            { val: "Founder", label: "Positioning Path", sub: "Pitch, traction, evaluation" },
-          ].flatMap((item, i) => {
-            const cell = (
-              <div key={item.label} className="weekly-stat-cell" style={{ padding: "0 32px" }}>
-                <div style={{
-                  fontFamily: "'Nasalization', sans-serif",
-                  fontSize: 28,
-                  fontWeight: 700,
-                  color: "#ffffff",
-                  letterSpacing: "-0.02em",
-                  lineHeight: 1,
-                  marginBottom: 6,
-                }}>
-                  {item.val}
-                </div>
-                <div style={{
-                  fontFamily: "var(--font-dm, 'DM Sans', sans-serif)",
-                  fontSize: 13,
-                  fontWeight: 700,
-                  color: "#ffffff",
-                  marginBottom: 3,
-                }}>
-                  {item.label}
-                </div>
-                <div style={{
-                  fontFamily: "var(--font-dm, 'DM Sans', sans-serif)",
-                  fontSize: 11,
-                  color: "rgba(255,255,255,0.4)",
-                  lineHeight: 1.4,
-                }}>
-                  {item.sub}
-                </div>
-              </div>
-            );
-            return i < 3
-              ? [cell, <div key={`sep-${i}`} style={{ width: 1, height: 56, background: "rgba(255,255,255,0.08)" }} />]
-              : [cell];
-          })}
-
-          <div key="sep-end" className="weekly-separator" style={{ width: 1, height: 56, background: "rgba(255,255,255,0.08)" }} />
-
-          <div key="closing" className="weekly-closing-text" style={{ padding: "0 32px" }}>
-            <div className="flex flex-col justify-center text-xs">
-              <span style={{
-                fontFamily: "var(--font-dm, 'DM Sans', sans-serif)",
-                color: "rgba(255,255,255,0.55)",
-                lineHeight: 1.5,
-                display: "block",
-                marginBottom: 4,
-              }}>
-                Each week ends with visible progress.
-              </span>
-              <span style={{
-                fontFamily: "var(--font-dm, 'DM Sans', sans-serif)",
-                color: "rgba(255,255,255,0.9)",
-                fontWeight: 700,
-                lineHeight: 1.5,
-                display: "block",
-              }}>
-                No passive participation.
-              </span>
+          {/* Row 1: Animation Block (4 cycling stats) - Full width on mobile */}
+          {isMobile ? (
+            <div style={{ 
+              width: "100%", 
+              display: "flex", 
+              flexDirection: "column", 
+              alignItems: "center",
+              minHeight: "140px",
+              position: "relative",
+            }}>
+              <AnimatePresence mode="wait">
+                {(() => {
+                  const stats = [
+                    { val: "4", label: "Defined Phases", sub: "Structured weekly progression" },
+                    { val: "4", label: "Tangible Deliverables", sub: "One measurable output per week" },
+                    { val: "Live", label: "Market Validation", sub: "Real user feedback before scale" },
+                    { val: "Founder", label: "Positioning Path", sub: "Pitch, traction, evaluation" },
+                  ];
+                  const item = stats[activeIndex];
+                  return (
+                    <motion.div
+                      key={activeIndex}
+                      initial={{ opacity: 0, y: -20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 20 }}
+                      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                      style={{ 
+                        padding: "20px 0",
+                        textAlign: "center",
+                        width: "100%",
+                      }}
+                    >
+                      <div style={{
+                        fontFamily: "'Nasalization', sans-serif",
+                        fontSize: 32,
+                        fontWeight: 700,
+                        color: "#ffffff",
+                        letterSpacing: "-0.02em",
+                        lineHeight: 1,
+                        marginBottom: 10,
+                      }}>
+                        {item.val}
+                      </div>
+                      <div style={{
+                        fontFamily: "var(--font-dm, 'DM Sans', sans-serif)",
+                        fontSize: 14,
+                        fontWeight: 700,
+                        color: "#ffffff",
+                        marginBottom: 6,
+                      }}>
+                        {item.label}
+                      </div>
+                      <div style={{
+                        fontFamily: "var(--font-dm, 'DM Sans', sans-serif)",
+                        fontSize: 11,
+                        color: "rgba(255,255,255,0.5)",
+                        lineHeight: 1.5,
+                      }}>
+                        {item.sub}
+                      </div>
+                    </motion.div>
+                  );
+                })()}
+              </AnimatePresence>
             </div>
+          ) : (
+            [
+              { val: "4", label: "Defined Phases", sub: "Structured weekly progression" },
+              { val: "4", label: "Tangible Deliverables", sub: "One measurable output per week" },
+              { val: "Live", label: "Market Validation", sub: "Real user feedback before scale" },
+              { val: "Founder", label: "Positioning Path", sub: "Pitch, traction, evaluation" },
+            ].flatMap((item, i) => {
+              const cell = (
+                <div key={item.label} style={{ padding: "0 32px" }}>
+                  <div style={{
+                    fontFamily: "'Nasalization', sans-serif",
+                    fontSize: 28,
+                    fontWeight: 700,
+                    color: "#ffffff",
+                    letterSpacing: "-0.02em",
+                    lineHeight: 1,
+                    marginBottom: 6,
+                  }}>
+                    {item.val}
+                  </div>
+                  <div style={{
+                    fontFamily: "var(--font-dm, 'DM Sans', sans-serif)",
+                    fontSize: 13,
+                    fontWeight: 700,
+                    color: "#ffffff",
+                    marginBottom: 3,
+                  }}>
+                    {item.label}
+                  </div>
+                  <div style={{
+                    fontFamily: "var(--font-dm, 'DM Sans', sans-serif)",
+                    fontSize: 11,
+                    color: "rgba(255,255,255,0.4)",
+                    lineHeight: 1.4,
+                  }}>
+                    {item.sub}
+                  </div>
+                </div>
+              );
+              return i < 3
+                ? [cell, <div key={`sep-${i}`} style={{ width: 1, height: 56, background: "rgba(255,255,255,0.08)" }} />]
+                : [cell];
+            })
+          )}
+
+          {/* Separator before closing text (desktop only) */}
+          {!isMobile && <div key="sep-end" style={{ width: 1, height: 56, background: "rgba(255,255,255,0.08)" }} />}
+
+          {/* Row 2: Static Text Block - Bottom with proper spacing on mobile */}
+          <div key="closing" style={{ 
+            padding: isMobile ? "20px 0 0 0" : "0 32px",
+            borderTop: isMobile ? "1px solid rgba(255,255,255,0.08)" : "none",
+            width: isMobile ? "100%" : "auto",
+            textAlign: isMobile ? "center" : "left",
+          }}>
+            <p style={{
+              fontFamily: "var(--font-dm, 'DM Sans', sans-serif)",
+              fontSize: isMobile ? 12 : 13,
+              color: "rgba(255,255,255,0.55)",
+              lineHeight: isMobile ? 1.7 : 1.65,
+              margin: 0,
+            }}>
+              {isMobile ? (
+                <>
+                  Each week ends<br />
+                  with visible progress.<br />
+                  <strong style={{ color: "rgba(255,255,255,0.9)", fontWeight: 700 }}>No passive participation.</strong>
+                </>
+              ) : (
+                <>
+                  Each week ends with visible progress.<br />
+                  <strong style={{ color: "rgba(255,255,255,0.9)", fontWeight: 700 }}>No passive participation.</strong>
+                </>
+              )}
+            </p>
           </div>
         </motion.div>
 
@@ -418,175 +510,102 @@ export default function WeeklyScheduleSection() {
             padding: 60px 0 !important;
           }
 
-          /* Header - stack vertically */
+          /* Header - hide right side (description + stats) */
           .weekly-header-container {
             grid-template-columns: 1fr !important;
-            gap: 24px !important;
+            gap: 0 !important;
             margin-bottom: 40px !important;
           }
 
-          /* Header left - force vertical stack */
-          .weekly-header-left {
-            display: flex !important;
-            flex-direction: column !important;
-          }
-
-          /* Tag line - keep on single line */
-          .weekly-tag-line {
-            flex-wrap: nowrap !important;
-            white-space: nowrap !important;
-            margin-bottom: 16px !important;
-          }
-
-          .weekly-tag-line > div:first-child {
-            flex-shrink: 0 !important;
-          }
-
-          .weekly-tag-line > span {
-            white-space: nowrap !important;
-            overflow: visible !important;
-          }
-
-          /* Heading - proper line breaks */
-          .weekly-header-left h2 {
-            line-height: 1.1 !important;
-            display: block !important;
-          }
-
-          /* Weekly cards - 2x2 grid */
-          .weekly-cards-container {
-            grid-template-columns: 1fr 1fr !important;
-            gap: 8px !important;
-            margin-bottom: 16px !important;
-          }
-
-          /* Equal height cards with flex layout */
-          .weekly-cards-container > div {
-            height: 100% !important;
-          }
-
-          .weekly-card-link {
-            height: 100% !important;
-            display: flex !important;
-          }
-
-          /* Scale down card typography and padding */
-          .weekly-cards-container > div > a > div {
-            padding: 16px !important;
-            min-height: 280px !important;
-            border-radius: 12px !important;
-            height: 100% !important;
-            display: flex !important;
-            flex-direction: column !important;
-            justify-content: space-between !important;
-            flex: 1 !important;
-            box-sizing: border-box !important;
-          }
-
-          /* Ghost number - smaller */
-          .weekly-cards-container > div > a > div > div:first-child {
-            font-size: 48px !important;
-            top: -4px !important;
-            right: 8px !important;
-          }
-
-          /* Week chip */
-          .weekly-cards-container > div > a > div > div:nth-child(2) {
-            margin-bottom: 12px !important;
-          }
-
-          .weekly-cards-container > div > a > div > div:nth-child(2) > div {
-            width: 4px !important;
-            height: 4px !important;
-          }
-
-          .weekly-cards-container > div > a > div > div:nth-child(2) > span {
-            font-size: 9px !important;
-          }
-
-          /* Title - text-sm */
-          .weekly-cards-container h3 {
-            font-size: 14px !important;
-            margin-bottom: 4px !important;
-            line-height: 1.3 !important;
-          }
-
-          /* Subtitle - text-xs */
-          .weekly-cards-container > div > a > div > div:nth-child(4) {
-            font-size: 8px !important;
-            margin-bottom: 8px !important;
-          }
-
-          /* Divider */
-          .weekly-cards-container > div > a > div > div:nth-child(5) {
-            width: 20px !important;
-            margin-bottom: 8px !important;
-          }
-
-          /* Description - text-xs */
-          .weekly-cards-container p {
-            font-size: 11px !important;
-            line-height: 1.5 !important;
-            margin-bottom: 12px !important;
-          }
-
-          /* Arrow link - text-xs */
-          .weekly-cards-container > div > a > div > div:last-child {
-            font-size: 10px !important;
-          }
-
-          /* Bottom banner - fixed-height grid layout */
-          .weekly-bottom-banner {
-            display: grid !important;
-            grid-template-columns: 50% 50% !important;
-            height: 120px !important;
-            width: 100% !important;
-            align-items: center !important;
-            padding: 20px 12px !important;
-            gap: 12px !important;
-          }
-
-          /* Hide all desktop stat cells and separators */
-          .weekly-stat-cell,
-          .weekly-separator {
+          .weekly-right-text {
             display: none !important;
           }
 
-          /* Show mobile slider in left column - isolated with overflow hidden */
-          .weekly-mobile-slider {
-            display: block !important;
-            height: 100% !important;
-            overflow: hidden !important;
-            position: relative !important;
-            min-width: 0 !important;
-            width: 100% !important;
-            flex-shrink: 0 !important;
+          /* Header left - "The Transformation Path" on one line */
+          .weekly-tag-line {
+            margin-bottom: 16px !important;
           }
 
-          /* Right column - static text stacked vertically (NO ANIMATION) */
-          .weekly-closing-text {
-            padding: 0 !important;
+          .weekly-tag-text {
+            font-size: 9px !important;
+            white-space: nowrap !important;
+          }
+
+          /* Main heading - smaller font for mobile */
+          .weekly-main-heading {
+            font-size: 32px !important;
+            line-height: 1.2 !important;
+            letter-spacing: -0.025em !important;
+          }
+
+          /* Week cards - 2x2 grid layout */
+          .wrap > div:nth-child(2) {
+            grid-template-columns: 1fr 1fr !important;
+            gap: 12px !important;
+            margin-bottom: 16px !important;
+            align-items: stretch !important;
+          }
+
+          /* Equal height cards */
+          .wrap > div:nth-child(2) > div {
+            height: 100% !important;
+            display: flex !important;
+          }
+
+          .wrap > div:nth-child(2) > div > a {
+            height: 100% !important;
+            display: flex !important;
+            flex: 1 !important;
+          }
+
+          .wrap > div:nth-child(2) > div > a > div {
+            padding: 20px !important;
+            min-height: 0 !important;
+            height: 100% !important;
             display: flex !important;
             flex-direction: column !important;
-            justify-content: center !important;
-            height: 100% !important;
-            min-width: 0 !important;
-            width: 100% !important;
-            position: relative !important;
+            flex: 1 !important;
           }
 
-          .weekly-closing-text > div {
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: flex-start !important;
+          /* Scale down typography */
+          .wrap > div:nth-child(2) h3 {
+            font-size: 16px !important;
+            margin-bottom: 4px !important;
           }
 
-          .weekly-closing-text span {
-            font-size: 10px !important;
+          .wrap > div:nth-child(2) p {
+            font-size: 12px !important;
             line-height: 1.5 !important;
-            white-space: normal !important;
-            word-wrap: break-word !important;
-            display: block !important;
+            margin-bottom: 16px !important;
+            flex-grow: 1 !important;
+            display: -webkit-box !important;
+            -webkit-line-clamp: 3 !important;
+            -webkit-box-orient: vertical !important;
+            overflow: hidden !important;
+          }
+
+          /* Push button to bottom and prevent wrapping */
+          .wrap > div:nth-child(2) > div > a > div > div:last-child {
+            margin-top: auto !important;
+            font-size: 11px !important;
+            white-space: nowrap !important;
+          }
+
+          /* Bottom banner - compact mobile layout */
+          .wrap > div:last-child {
+            padding: 24px 20px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 16px !important;
+          }
+
+          .wrap > div:last-child > div:not(:first-child):not(:last-child) {
+            display: none !important;
+          }
+
+          .wrap > div:last-child > div:last-child {
+            padding: 16px 0 0 0 !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
           }
         }
       `}</style>

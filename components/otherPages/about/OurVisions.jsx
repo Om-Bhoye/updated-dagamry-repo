@@ -1,22 +1,38 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import styles from "./About.module.css";
+
 export default function OurVisions() {
+  const [activeCard, setActiveCard] = useState(0);
+
+  const cardData = [
+    {
+      title: "A Training Camp:",
+      desc: "We teach practical, \"battle-ready\" skills for the 2026 economy—from AI to Blockchain security."
+    },
+    {
+      title: "A Launchpad:",
+      desc: "We provide mentorship and strategic guidance to turn prototypes into products and ideas into startups."
+    },
+    {
+      title: "A Bridge:",
+      desc: "We vet our \"Soldiers\" through real-world challenges so companies hire proven excellence."
+    }
+  ];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveCard((prev) => (prev + 1) % cardData.length);
+    }, 3000); // Exactly 3 seconds
+    return () => clearInterval(timer);
+  }, []);
   return (
     <section className="section-vison tf-spacing-8 pt-0 page-about" style={{ background: '#ffffff', paddingTop: '60px', paddingBottom: '60px' }}>
       <div className="tf-container">
         <div className="row align-items-center">
           <div className="col-lg-7">
             <div
-              className="wow fadeInLeft"
-              style={{
-                borderRadius: '12px',
-                overflow: 'hidden',
-                boxShadow: '0 4px 20px rgba(139, 92, 246, 0.1)',
-                maxHeight: '500px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center'
-              }}
+              className={`wow fadeInLeft ${styles['training-image-card']}`}
             >
               <Image
                 className="lazyload"
@@ -29,7 +45,7 @@ export default function OurVisions() {
                   objectFit: 'cover',
                   width: '100%',
                   height: '100%',
-                  maxHeight: '500px'
+                  borderRadius: '14px'
                 }}
                 unoptimized
               />
@@ -72,17 +88,18 @@ export default function OurVisions() {
               <p className="text-content wow fadeInUp">
                 DAGARMY is a community-driven ecosystem where rank is earned through skill. We are the direct link between hidden talent in small towns and global tech giants.
               </p>
-              <ul className="list">
-                <li className="item wow fadeInUp">
-                  <strong>A Training Camp:</strong> We teach practical, "battle-ready" skills for the 2026 economy—from AI to Blockchain security.
-                </li>
-                <li className="item wow fadeInUp">
-                  <strong>A Launchpad:</strong> We provide mentorship and strategic guidance to turn prototypes into products and ideas into startups.
-                </li>
-                <li className="item wow fadeInUp">
-                  <strong>A Bridge:</strong> We vet our "Soldiers" through real-world challenges so companies hire proven excellence.
-                </li>
-              </ul>
+              {/* Looping Neomorphic Card Container */}
+              <div className="flex flex-col mt-12 w-full" style={{ minHeight: '180px' }}>
+                <div 
+                  key={activeCard} 
+                  className={styles['neomorphic-loop-card']}
+                >
+                  <h4 className={styles['card-title']}>{cardData[activeCard].title}</h4>
+                  <p className={styles['card-description']}>
+                    {cardData[activeCard].desc}
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

@@ -170,9 +170,9 @@ export default function Features() {
                 background: '#ffffff',
                 borderRadius: '12px',
                 padding: '24px 18px',
-                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)',
+                boxShadow: '4px 4px 10px rgba(0,0,0,0.07), -3px -3px 8px rgba(255,255,255,0.9)',
                 transition: 'all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-                border: '1px solid #f0f0f0',
+                border: 'none',
                 cursor: 'default',
                 display: 'flex',
                 flexDirection: 'column',
@@ -180,9 +180,8 @@ export default function Features() {
                 height: '100%'
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-4px)';
-                e.currentTarget.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.15)';
-                e.currentTarget.style.borderColor = '#000000';
+                e.currentTarget.style.transform = 'translateY(-6px)';
+                e.currentTarget.style.boxShadow = '12px 12px 28px #b8bac0, -6px -6px 20px #ffffff';
                 const icon = e.currentTarget.querySelector('.feature-icon');
                 if (icon) {
                   icon.style.background = '#000000';
@@ -191,8 +190,7 @@ export default function Features() {
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.06)';
-                e.currentTarget.style.borderColor = '#f0f0f0';
+                e.currentTarget.style.boxShadow = '4px 4px 10px rgba(0,0,0,0.07), -3px -3px 8px rgba(255,255,255,0.9)';
                 const icon = e.currentTarget.querySelector('.feature-icon');
                 if (icon) {
                   icon.style.background = '#f3f4f6';

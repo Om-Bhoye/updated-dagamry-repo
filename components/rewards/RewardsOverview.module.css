@@ -1,8 +1,25 @@
 /* Desktop styles are inline in the component - DO NOT MODIFY */
 /* This file contains ONLY mobile responsive overrides */
 
+/* Responsive display classes to eliminate FOUC */
+.desktopOnly {
+  display: block;
+}
+
+.mobileOnly {
+  display: none;
+}
+
 /* Mobile Breakpoint: 768px and below */
 @media (max-width: 768px) {
+  .desktopOnly {
+    display: none !important;
+  }
+  
+  .mobileOnly {
+    display: block !important;
+  }
+
   .heroGrid {
     display: flex !important;
     flex-direction: column !important;

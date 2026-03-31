@@ -176,26 +176,26 @@ const StoryCarousel = () => {
           width: '48px',
           height: '48px',
           borderRadius: '50%',
-          background: '#fff',
-          border: '2px solid #e5e7eb',
+          background: '#ffffff',
+          border: 'none',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           cursor: 'pointer',
           zIndex: 10,
           transition: 'all 0.3s ease',
-          boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)'
+          boxShadow: '4px 4px 10px rgba(0,0,0,0.07), -3px -3px 8px rgba(255,255,255,0.9)'
         }}
         onMouseEnter={(e) => {
-          e.currentTarget.style.background = '#000000';
-          e.currentTarget.style.borderColor = '#000000';
+          e.currentTarget.style.background = '#1f2937';
+          e.currentTarget.style.boxShadow = '6px 6px 16px rgba(0,0,0,0.12), -4px -4px 12px rgba(255,255,255,0.8)';
           e.currentTarget.style.transform = 'translateY(-50%) scale(1.1)';
           const svg = e.currentTarget.querySelector('svg');
           if (svg) svg.style.stroke = '#fff';
         }}
         onMouseLeave={(e) => {
-          e.currentTarget.style.background = '#fff';
-          e.currentTarget.style.borderColor = '#e5e7eb';
+          e.currentTarget.style.background = '#ffffff';
+          e.currentTarget.style.boxShadow = '4px 4px 10px rgba(0,0,0,0.07), -3px -3px 8px rgba(255,255,255,0.9)';
           e.currentTarget.style.transform = 'translateY(-50%) scale(1)';
           const svg = e.currentTarget.querySelector('svg');
           if (svg) svg.style.stroke = '#1f2937';
@@ -217,26 +217,26 @@ const StoryCarousel = () => {
           width: '48px',
           height: '48px',
           borderRadius: '50%',
-          background: '#fff',
-          border: '2px solid #e5e7eb',
+          background: '#ffffff',
+          border: 'none',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           cursor: 'pointer',
           zIndex: 10,
           transition: 'all 0.3s ease',
-          boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)'
+          boxShadow: '4px 4px 10px rgba(0,0,0,0.07), -3px -3px 8px rgba(255,255,255,0.9)'
         }}
         onMouseEnter={(e) => {
-          e.currentTarget.style.background = '#000000';
-          e.currentTarget.style.borderColor = '#000000';
+          e.currentTarget.style.background = '#1f2937';
+          e.currentTarget.style.boxShadow = '6px 6px 16px rgba(0,0,0,0.12), -4px -4px 12px rgba(255,255,255,0.8)';
           e.currentTarget.style.transform = 'translateY(-50%) scale(1.1)';
           const svg = e.currentTarget.querySelector('svg');
           if (svg) svg.style.stroke = '#fff';
         }}
         onMouseLeave={(e) => {
-          e.currentTarget.style.background = '#fff';
-          e.currentTarget.style.borderColor = '#e5e7eb';
+          e.currentTarget.style.background = '#ffffff';
+          e.currentTarget.style.boxShadow = '4px 4px 10px rgba(0,0,0,0.07), -3px -3px 8px rgba(255,255,255,0.9)';
           e.currentTarget.style.transform = 'translateY(-50%) scale(1)';
           const svg = e.currentTarget.querySelector('svg');
           if (svg) svg.style.stroke = '#1f2937';
@@ -302,11 +302,11 @@ const StoryCarousel = () => {
                       maxWidth: '340px',
                       flex: '1 1 260px',
                       height: '380px',
-                      background: '#fff',
+                      background: '#ffffff',
                       borderRadius: '16px',
                       overflow: 'hidden',
-                      boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
-                      border: '1px solid #e5e7eb',
+                      boxShadow: '4px 4px 10px rgba(0,0,0,0.07), -3px -3px 8px rgba(255,255,255,0.9)',
+                      border: 'none',
                       transition: 'all 0.3s ease',
                       cursor: 'pointer',
                       flexShrink: 0
@@ -318,15 +318,15 @@ const StoryCarousel = () => {
                       }
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.transform = 'translateY(-4px)';
-                      e.currentTarget.style.boxShadow = '0 6px 16px rgba(0, 0, 0, 0.12)';
+                      e.currentTarget.style.transform = 'translateY(-6px)';
+                      e.currentTarget.style.boxShadow = '12px 12px 28px #b8bac0, -6px -6px 20px #ffffff';
                       const preview = e.currentTarget.querySelector('.preview-badge');
                       if (preview) preview.style.opacity = '1';
                       if (preview) preview.style.transform = 'translateY(0)';
                     }}
                     onMouseLeave={(e) => {
                       e.currentTarget.style.transform = 'translateY(0)';
-                      e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.08)';
+                      e.currentTarget.style.boxShadow = '4px 4px 10px rgba(0,0,0,0.07), -3px -3px 8px rgba(255,255,255,0.9)';
                       const preview = e.currentTarget.querySelector('.preview-badge');
                       if (preview) preview.style.opacity = '0';
                       if (preview) preview.style.transform = 'translateY(-10px)';

@@ -818,9 +818,9 @@ export default function UdaanCodeSection() {
       </div>
 
       {/* ── RESPONSIBLE CULTURE + GUARDRAIL — white bg ── */}
-      <div ref={guardRef} className="responsible-culture-desktop" style={{ borderBottom: "1px solid #ebebf5" }}>
+      <div ref={guardRef} className="responsible-culture-desktop max-md:hidden md:block" style={{ borderBottom: "1px solid #ebebf5" }}>
         <div style={{ ...wrapStyle }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr" }}>
+          <div style={{ gridTemplateColumns: "1fr 1fr" }} className="max-md:hidden md:grid">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={guardIn ? { opacity: 1, y: 0 } : {}}
@@ -1160,19 +1160,6 @@ export default function UdaanCodeSection() {
 
           /* Hide Desktop No Fake Claims */
           .no-fake-claims-desktop {
-            display: none !important;
-            visibility: hidden !important;
-            height: 0 !important;
-            max-height: 0 !important;
-            overflow: hidden !important;
-            opacity: 0 !important;
-            pointer-events: none !important;
-            position: absolute !important;
-            left: -9999px !important;
-          }
-
-          /* Hide Desktop Responsible Culture */
-          .responsible-culture-desktop {
             display: none !important;
             visibility: hidden !important;
             height: 0 !important;

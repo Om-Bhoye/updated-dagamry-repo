@@ -6,17 +6,45 @@ export default function About() {
   return (
     <section className="flat-about" style={{ background: '#ffffff', paddingTop: '80px', paddingBottom: '60px' }}>
       <div className="tf-container">
-        <div className="row">
-          <div className="col-lg-7">
+        {/* WHO WE ARE Label */}
+        <div className="row" style={{ marginBottom: '32px' }}>
+          <div className="col-12">
+            <p className="wow fadeInUp" style={{
+              fontSize: '14px',
+              fontWeight: '600',
+              letterSpacing: '2px',
+              textTransform: 'uppercase',
+              color: '#6b7280',
+              margin: 0
+            }}>
+              WHO WE ARE
+            </p>
+          </div>
+        </div>
+
+        {/* Heading and Description Side by Side */}
+        <div className="row" style={{ display: 'flex', flexWrap: 'wrap', gap: '40px', marginBottom: '60px' }}>
+          <div className="col-lg-6" style={{ flex: '1 1 500px' }}>
             <div className="heading-content">
-              <h2 className="font-cardo wow fadeInUp" style={{ marginTop: 0 }}>
+              <h2 className="font-cardo wow fadeInUp" style={{ 
+                marginTop: 0,
+                fontSize: 'clamp(32px, 4vw, 48px)',
+                lineHeight: '1.2',
+                fontWeight: '700',
+                color: '#1a1a1a'
+              }}>
                 We Are Building a <span style={{ fontFamily: 'Nasalization, sans-serif' }}>GLOBAL ARMY</span> of "Vibe Coders," Technical Experts, and Visionary Entrepreneurs
               </h2>
             </div>
           </div>
-          <div className="col-lg-5">
+          <div className="col-lg-5" style={{ flex: '1 1 400px', display: 'flex', alignItems: 'center' }}>
             <div className="content-right wow fadeInUp" data-wow-delay="0.1s">
-              <p>
+              <p style={{ 
+                fontSize: '16px',
+                lineHeight: '1.7',
+                color: '#4b5563',
+                margin: 0
+              }}>
                 At DAGARMY, we believe that brilliance is universal, but opportunity is not. We are not just another EdTech platform—we are a Talent Engagement and Incubation Engine, bridging the gap between hidden talent and global tech giants.
               </p>
             </div>
@@ -57,8 +85,8 @@ export default function About() {
                 style={{
                   gridColumn: '6 / 13',
                   gridRow: '1 / 5',
-                  boxShadow: '0 4px 30px rgba(0, 0, 0, 0.08)',
-                  border: '1px solid rgba(0, 0, 0, 0.05)'
+                  boxShadow: '6px 6px 16px rgba(0,0,0,0.09), -4px -4px 12px rgba(255,255,255,0.9)',
+                  border: 'none'
                 }}
               >
                 <Image
@@ -151,8 +179,8 @@ export default function About() {
                   gridColumn: '7 / 13',
                   gridRow: '5 / 7',
                   background: '#ffffff',
-                  boxShadow: '0 4px 30px rgba(0, 0, 0, 0.08)',
-                  border: '2px solid rgba(0, 0, 0, 0.1)',
+                  boxShadow: '6px 6px 16px rgba(0,0,0,0.09), -4px -4px 12px rgba(255,255,255,0.9)',
+                  border: 'none',
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',

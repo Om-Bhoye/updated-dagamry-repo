@@ -150,13 +150,13 @@ export default function DemoDaySection() {
 
               {/* Right: stats */}
               <motion.div
-                className="demo-day-hero-stats hidden md:flex"
+                className="demo-day-hero-stats max-md:hidden md:flex md:flex-col"
                 initial={{ opacity: 0, x: 24 }}
                 animate={headerInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.22, ease }}
                 style={{
                   borderLeft: "1px solid rgba(99,102,241,0.15)",
-                  paddingLeft: 48, display: "flex", flexDirection: "column" as const, gap: 24,
+                  paddingLeft: 48, gap: 24,
                 }}
               >
                 {[
@@ -635,7 +635,7 @@ export default function DemoDaySection() {
 
         {/* ── STAGE 3: Demo Day Finals — full width feature card ── */}
         <motion.div
-          className="demo-day-finals-desktop"
+          className="demo-day-finals-desktop max-md:hidden md:block"
           initial={{ opacity: 0, y: 40 }}
           animate={stagesInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, delay: 0.28, ease }}
@@ -782,20 +782,19 @@ export default function DemoDaySection() {
           </div>
         </motion.div>
 
-        {/* ── CLOSING MANIFESTO STRIP ── */}
-        <div ref={closingRef}>
+        {/* ── BOTTOM LINE ── */}
+        <div className="wrap" ref={closingRef}>
           <motion.div
-            className="demo-day-bottom-line-desktop"
-            initial={{ opacity: 0, y: 24 }}
+            className="demo-day-bottom-line-desktop max-md:hidden md:grid"
+            initial={{ opacity: 0, y: 32 }}
             animate={closingInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.65, ease }}
+            transition={{ duration: 0.6, ease }}
             style={{
-              marginTop: 16,
+              marginTop: 48,
               background: "#fff",
               border: "1px solid rgba(12,12,20,0.09)",
               borderRadius: 20,
               padding: "52px 56px",
-              display: "grid",
               gridTemplateColumns: "1fr 1px 1fr",
               gap: "0 56px",
               alignItems: "center",
@@ -968,31 +967,6 @@ export default function DemoDaySection() {
             left: -9999px !important;
           }
 
-          /* FINAL TASK 1: Hide Desktop Demo Day Finals */
-          .demo-day-finals-desktop {
-            display: none !important;
-            visibility: hidden !important;
-            height: 0 !important;
-            max-height: 0 !important;
-            overflow: hidden !important;
-            opacity: 0 !important;
-            pointer-events: none !important;
-            position: absolute !important;
-            left: -9999px !important;
-          }
-
-          /* FINAL TASK 2: Hide Desktop Bottom Line */
-          .demo-day-bottom-line-desktop {
-            display: none !important;
-            visibility: hidden !important;
-            height: 0 !important;
-            max-height: 0 !important;
-            overflow: hidden !important;
-            opacity: 0 !important;
-            pointer-events: none !important;
-            position: absolute !important;
-            left: -9999px !important;
-          }
         }
       `}</style>
     </section>

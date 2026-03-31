@@ -1,6 +1,6 @@
 "use client";
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 import LieutenantIntroCardsSlider from "./LieutenantIntroCardsSlider";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -25,6 +25,27 @@ const goldGrad = {
 export default function LieutenantSection() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
+  const [isMobile, setIsMobile] = useState(false);
+  const [activePhaseIndex, setActivePhaseIndex] = useState(0);
+
+  // Detect mobile screen
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  // Cycle through phase cards every 3 seconds on mobile
+  useEffect(() => {
+    if (!isMobile) return;
+    const interval = setInterval(() => {
+      setActivePhaseIndex((prev) => (prev + 1) % 4);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [isMobile]);
 
   const fadeUp = (delay = 0) => ({
     initial: { opacity: 0, y: 30 },
@@ -67,28 +88,28 @@ export default function LieutenantSection() {
         }} />
 
         <div className="wrap" style={{ paddingTop: 72, paddingBottom: 72 }}>
-          <div style={{
-            display: "grid",
+          <div className="flex max-md:flex-col max-md:items-center max-md:justify-center max-md:gap-6 md:grid" style={{
             gridTemplateColumns: "auto 1fr auto",
             gap: "0 56px",
             alignItems: "center",
           }}>
             {/* Badge */}
-            <div style={{ position: "relative" }}>
+            <div className="hero-logo-wrapper" style={{ position: "relative", zIndex: 50, minHeight: 128, minWidth: 128, display: "flex", justifyContent: "center" }}>
               <div style={{
                 position: "absolute", inset: -12,
                 background: "radial-gradient(circle, rgba(251,191,36,0.2) 0%, transparent 70%)",
                 borderRadius: "50%",
               }} />
               <img
-                src="/images/badges/dag-lieutenant.svg"
+                className="hero-logo-img"
+                src="/images/dagbadges/DAG%20LIEUTENANT.svg"
                 alt="DAG Lieutenant Badge"
-                style={{ width: 160, height: 160, objectFit: "contain", position: "relative", zIndex: 1, filter: "drop-shadow(0 8px 32px rgba(251,191,36,0.3))" }}
+                style={{ objectFit: "contain", position: "relative", zIndex: 1, filter: "drop-shadow(0 8px 32px rgba(251,191,36,0.3))" }}
               />
             </div>
 
             {/* Headline */}
-            <div>
+            <div className="max-md:text-center max-md:flex max-md:flex-col max-md:items-center">
               <div className="lieutenant-hero-tag" style={{
                 display: "inline-flex", alignItems: "center", gap: 8,
                 background: "rgba(251,191,36,0.12)",
@@ -124,10 +145,9 @@ export default function LieutenantSection() {
             </div>
 
             {/* Right stat block */}
-            <div className="lieutenant-hero-stats hidden md:flex" style={{
+            <div className="hide-hero-stats-mobile md:flex" style={{
               borderLeft: "1px solid rgba(255,255,255,0.08)",
               paddingLeft: 48,
-              display: "flex",
               flexDirection: "column" as const,
               gap: 24,
             }}>
@@ -165,13 +185,12 @@ export default function LieutenantSection() {
           {/* A: Identity — spans 2 cols */}
           <motion.div
             {...fadeUp(0.1)}
-            className="lieutenant-card-a hidden md:block"
+            className="lieutenant-card-a max-md:hidden md:block"
             style={{
               gridColumn: "1 / 3",
               background: "#fff",
               borderRadius: 20,
               padding: "40px 44px",
-              display: "block",
             }}
           >
             <div style={{
@@ -211,7 +230,7 @@ export default function LieutenantSection() {
             {/* B: AI Economy — light card with bold statement design */}
             <motion.div
               {...fadeUp(0.15)}
-              className="lieutenant-card-b hidden md:flex"
+              className="lieutenant-card-b max-md:hidden md:flex md:flex-col"
               style={{
                 gridColumn: "3 / 4",
                 background: "linear-gradient(145deg, #f0f0ff 0%, #eae8ff 100%)",
@@ -220,8 +239,6 @@ export default function LieutenantSection() {
                 padding: "40px 36px",
                 position: "relative",
                 overflow: "hidden",
-                display: "flex",
-                flexDirection: "column" as const,
                 justifyContent: "space-between",
                 gap: 24,
               }}
@@ -315,17 +332,19 @@ export default function LieutenantSection() {
               {/* D: Builder to Leader — spans 2 cols, light mode */}
               <motion.div
                 {...fadeUp(0.25)}
+                className="lieutenant-card-d"
                 style={{
                   gridColumn: "2 / 4",
                     borderRadius: 20,
                     overflow: "hidden",
                     background: "#fff",
                     border: "1px solid rgba(12,12,20,0.09)",
-                    padding: "40px 44px",
+                    padding: isMobile ? "32px 24px" : "40px 44px",
                     position: "relative",
                     display: "flex",
                     flexDirection: "column" as const,
                     justifyContent: "center",
+                    alignItems: isMobile ? "center" : "flex-start",
                 }}
               >
                 {/* Ghost watermark */}
@@ -336,39 +355,96 @@ export default function LieutenantSection() {
                   userSelect: "none", pointerEvents: "none", letterSpacing: "-0.04em",
                 }}>LEAD</div>
 
-                <div style={{
-                  fontSize: 11, fontWeight: 700, letterSpacing: "0.12em",
-                  textTransform: "uppercase" as const, color: "#9494aa", marginBottom: 16,
-                }}>From Builder to Leader</div>
+                {/* Top Block: Static Text - Centered on mobile */}
+                <div style={{ 
+                  textAlign: isMobile ? "center" : "left",
+                  width: "100%",
+                  marginBottom: isMobile ? 28 : 32,
+                }}>
+                  <div style={{
+                    fontSize: 11, fontWeight: 700, letterSpacing: "0.12em",
+                    textTransform: "uppercase" as const, color: "#9494aa", marginBottom: 16,
+                  }}>From Builder to Leader</div>
 
-                <p style={{ fontSize: 18, fontWeight: 800, color: "#0c0c14", lineHeight: 1.5, marginBottom: 32 }}>
-                  A Lieutenant does not wait for permission.{" "}
-                  <span style={grad}>A Lieutenant advances the mission.</span>
-                </p>
-
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 12 }}>
-                  {[
-                    { num: "01", label: "Support Soldiers", desc: "Mentor and guide incoming members" },
-                    { num: "02", label: "Refine prototypes", desc: "Iterate on your AI product build" },
-                    { num: "03", label: "Prepare for Demo Day", desc: "Structure your pitch and traction" },
-                    { num: "04", label: "Build toward scale", desc: "Position your startup for growth" },
-                  ].map((item) => (
-                    <div key={item.num} style={{
-                      background: "linear-gradient(145deg, #f8f8fb 0%, #f2f2fa 100%)",
-                      border: "1px solid rgba(99,102,241,0.12)",
-                      borderRadius: 14,
-                      padding: "20px 20px 22px",
-                    }}>
-                      <div style={{
-                        fontFamily: "Nasalization, sans-serif",
-                        fontSize: 13, fontWeight: 700,
-                        ...grad, marginBottom: 10,
-                      }}>{item.num}</div>
-                      <div style={{ fontSize: 14, fontWeight: 800, color: "#0c0c14", lineHeight: 1.3, marginBottom: 6 }}>{item.label}</div>
-                      <div style={{ fontSize: 12, fontWeight: 400, color: "#9494aa", lineHeight: 1.5 }}>{item.desc}</div>
-                    </div>
-                  ))}
+                  <p style={{ fontSize: isMobile ? 16 : 18, fontWeight: 800, color: "#0c0c14", lineHeight: 1.5, marginBottom: 0 }}>
+                    A Lieutenant does not wait for permission.{" "}
+                    <span style={grad}>A Lieutenant advances the mission.</span>
+                  </p>
                 </div>
+
+                {/* Bottom Block: Animated Phase Cards */}
+                {isMobile ? (
+                  <div style={{ 
+                    width: "100%", 
+                    display: "flex", 
+                    flexDirection: "column", 
+                    alignItems: "center",
+                    minHeight: "160px",
+                    position: "relative",
+                  }}>
+                    <AnimatePresence mode="wait">
+                      {(() => {
+                        const phases = [
+                          { num: "01", label: "Support Soldiers", desc: "Mentor and guide incoming members" },
+                          { num: "02", label: "Refine prototypes", desc: "Iterate on your AI product build" },
+                          { num: "03", label: "Prepare for Demo Day", desc: "Structure your pitch and traction" },
+                          { num: "04", label: "Build toward scale", desc: "Position your startup for growth" },
+                        ];
+                        const item = phases[activePhaseIndex];
+                        return (
+                          <motion.div
+                            key={activePhaseIndex}
+                            initial={{ opacity: 0, y: -20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: 20 }}
+                            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                            style={{
+                              background: "linear-gradient(145deg, #f8f8fb 0%, #f2f2fa 100%)",
+                              border: "1px solid rgba(99,102,241,0.12)",
+                              borderRadius: 14,
+                              padding: "24px 28px",
+                              textAlign: "center",
+                              width: "100%",
+                              maxWidth: "320px",
+                            }}
+                          >
+                            <div style={{
+                              fontFamily: "Nasalization, sans-serif",
+                              fontSize: 16, fontWeight: 700,
+                              ...grad, marginBottom: 12,
+                            }}>{item.num}</div>
+                            <div style={{ fontSize: 16, fontWeight: 800, color: "#0c0c14", lineHeight: 1.3, marginBottom: 8 }}>{item.label}</div>
+                            <div style={{ fontSize: 13, fontWeight: 400, color: "#9494aa", lineHeight: 1.5 }}>{item.desc}</div>
+                          </motion.div>
+                        );
+                      })()}
+                    </AnimatePresence>
+                  </div>
+                ) : (
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 12, width: "100%" }}>
+                    {[
+                      { num: "01", label: "Support Soldiers", desc: "Mentor and guide incoming members" },
+                      { num: "02", label: "Refine prototypes", desc: "Iterate on your AI product build" },
+                      { num: "03", label: "Prepare for Demo Day", desc: "Structure your pitch and traction" },
+                      { num: "04", label: "Build toward scale", desc: "Position your startup for growth" },
+                    ].map((item) => (
+                      <div key={item.num} style={{
+                        background: "linear-gradient(145deg, #f8f8fb 0%, #f2f2fa 100%)",
+                        border: "1px solid rgba(99,102,241,0.12)",
+                        borderRadius: 14,
+                        padding: "20px 20px 22px",
+                      }}>
+                        <div style={{
+                          fontFamily: "Nasalization, sans-serif",
+                          fontSize: 13, fontWeight: 700,
+                          ...grad, marginBottom: 10,
+                        }}>{item.num}</div>
+                        <div style={{ fontSize: 14, fontWeight: 800, color: "#0c0c14", lineHeight: 1.3, marginBottom: 6 }}>{item.label}</div>
+                        <div style={{ fontSize: 12, fontWeight: 400, color: "#9494aa", lineHeight: 1.5 }}>{item.desc}</div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </motion.div>
 
         </div>
@@ -376,14 +452,13 @@ export default function LieutenantSection() {
         {/* ── BOTTOM MANIFESTO — light (DESKTOP) ── */}
         <motion.div
           {...fadeUp(0.35)}
-          className="hidden md:grid"
+          className="max-md:hidden md:grid"
           style={{
             marginTop: 16,
             background: "#fff",
             border: "1px solid rgba(12,12,20,0.09)",
             borderRadius: 20,
             padding: "52px 56px",
-            display: "grid",
             gridTemplateColumns: "1fr 1px 1fr",
             gap: "0 56px",
             alignItems: "center",
@@ -443,89 +518,7 @@ export default function LieutenantSection() {
           </div>
         </motion.div>
 
-        {/* ── BOTTOM MANIFESTO — MOBILE ONLY ── */}
-        <motion.div
-          {...fadeUp(0.35)}
-          className="flex flex-col w-full md:hidden"
-          style={{
-            marginTop: 16,
-            background: "#fff",
-            border: "1px solid rgba(12,12,20,0.09)",
-            borderRadius: 20,
-            padding: "24px",
-          }}
-        >
-          {/* Top Heading */}
-          <div style={{ marginBottom: 32 }}>
-            <span className="text-xs uppercase text-gray-400 font-semibold tracking-wider mb-2 block" style={{
-              fontSize: 10,
-              fontWeight: 700,
-              letterSpacing: "0.14em",
-              color: "#9494aa",
-              marginBottom: 16,
-            }}>The Bottom Line</span>
-            <span className="block text-2xl font-bold text-gray-900" style={{
-              fontSize: 22,
-              fontWeight: 800,
-              lineHeight: 1.35,
-              color: "#0c0c14",
-              marginBottom: 8,
-            }}>Being a Soldier is preparation.</span>
-            <span className="block text-2xl font-bold" style={{
-              fontSize: 22,
-              fontWeight: 800,
-              lineHeight: 1.35,
-              ...grad,
-            }}>Becoming a Lieutenant is evolution.</span>
-          </div>
-
-          {/* Rank Specification Table */}
-          <div>
-            <span className="text-xs uppercase text-gray-400 font-semibold tracking-wider mb-4 block" style={{
-              fontSize: 10,
-              fontWeight: 700,
-              letterSpacing: "0.14em",
-              color: "#9494aa",
-              marginBottom: 16,
-            }}>Rank Specification</span>
-            
-            {/* Row 1 */}
-            <div className="flex justify-between items-center py-3 border-b border-gray-100" style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              padding: "12px 0",
-              borderBottom: "1px solid rgba(12,12,20,0.07)",
-            }}>
-              <span className="text-sm text-gray-500" style={{ fontSize: 13, color: "#9494aa", fontWeight: 600 }}>Rank Type</span>
-              <span className="text-sm font-semibold text-gray-900" style={{ fontSize: 14, color: "#0c0c14", fontWeight: 700 }}>Execution</span>
-            </div>
-
-            {/* Row 2 */}
-            <div className="flex justify-between items-center py-3 border-b border-gray-100" style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              padding: "12px 0",
-              borderBottom: "1px solid rgba(12,12,20,0.07)",
-            }}>
-              <span className="text-sm text-gray-500" style={{ fontSize: 13, color: "#9494aa", fontWeight: 600 }}>Entry via</span>
-              <span className="text-sm font-semibold text-gray-900" style={{ fontSize: 14, color: "#0c0c14", fontWeight: 700 }}>Shipped work</span>
-            </div>
-
-            {/* Row 3 */}
-            <div className="flex justify-between items-center py-3" style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              padding: "12px 0",
-            }}>
-              <span className="text-sm text-gray-500" style={{ fontSize: 13, color: "#9494aa", fontWeight: 600 }}>Output</span>
-              <span className="text-sm font-semibold text-gray-900" style={{ fontSize: 14, color: "#0c0c14", fontWeight: 700 }}>AI MVP + Traction</span>
-            </div>
-          </div>
-        </motion.div>
-
+        
       </div>
 
       {/* Mobile CSS */}
@@ -644,6 +637,64 @@ export default function LieutenantSection() {
           .lieutenant-card-c > div:last-child p {
             font-size: 13px !important;
             line-height: 1.6 !important;
+          }
+
+          /* TASK 4: From Builder to Leader Card - Full Width Mobile */
+          .lieutenant-card-d {
+            grid-column: 1 / -1 !important;
+            margin: 0 16px 16px 16px !important;
+            width: calc(100% - 32px) !important;
+            padding: 32px 24px !important;
+          }
+
+          /* Hero logo visibility and sizing */
+          .hero-logo-wrapper {
+            display: flex !important;
+            justify-content: center !important;
+            width: 100% !important;
+            margin-bottom: 24px !important;
+          }
+          .hero-logo-img {
+            display: block !important;
+            width: 128px !important;
+            height: 128px !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            object-fit: contain !important;
+            filter: drop-shadow(0 8px 32px rgba(251,191,36,0.3)) !important;
+          }
+
+          /* Hero title - center on mobile */
+          .lieutenant-hero-title {
+            font-size: clamp(32px, 8vw, 40px) !important;
+            line-height: 1.2 !important;
+            text-align: center !important;
+          }
+
+          /* Hero subtitle - center */
+          .lieutenant-hero-title + p {
+            text-align: center !important;
+            font-size: 14px !important;
+          }
+        }
+
+        /* Desktop View */
+        @media (min-width: 768px) {
+          .hero-logo-img {
+            width: 160px !important;
+            height: 160px !important;
+            object-fit: contain !important;
+            filter: drop-shadow(0 8px 32px rgba(251,191,36,0.3)) !important;
+          }
+        }
+
+        /* Hide hero stats on mobile */
+        @media (max-width: 767px) {
+          .hide-hero-stats-mobile {
+            display: none !important;
+            visibility: hidden !important;
+            height: 0 !important;
+            overflow: hidden !important;
           }
         }
       `}</style>
