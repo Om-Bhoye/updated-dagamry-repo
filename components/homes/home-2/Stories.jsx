@@ -301,7 +301,7 @@ const StoryCarousel = () => {
                       minWidth: '260px',
                       maxWidth: '340px',
                       flex: '1 1 260px',
-                      height: '380px',
+                      height: '420px',
                       background: '#ffffff',
                       borderRadius: '16px',
                       overflow: 'hidden',
@@ -336,7 +336,7 @@ const StoryCarousel = () => {
                     {/* Video View Area */}
                     <div style={{
                       width: '100%',
-                      height: '55%',
+                      height: '52%',
                       background: story.isComingSoon 
                         ? 'linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%)'
                         : '#000000',
@@ -379,22 +379,22 @@ const StoryCarousel = () => {
 
                     {/* Card Content */}
                     <div style={{
-                      padding: '20px',
+                      padding: '24px 20px',
                       display: 'flex',
                       flexDirection: 'column',
                       justifyContent: 'space-between',
-                      height: '45%'
+                      height: '48%'
                     }}>
                       <h4 style={{
                         fontSize: '15px',
                         fontWeight: '700',
                         color: '#1f2937',
                         marginBottom: '8px',
-                        lineHeight: '1.4',
+                        lineHeight: '1.5',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
                         display: '-webkit-box',
-                        WebkitLineClamp: 2,
+                        WebkitLineClamp: 3,
                         WebkitBoxOrient: 'vertical'
                       }}>
                         {story.title}

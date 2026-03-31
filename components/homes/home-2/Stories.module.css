@@ -31,8 +31,8 @@
     width: 100% !important;
     min-width: 100% !important;
     max-width: 100% !important;
-    height: auto !important;
-    min-height: 360px !important;
+    height: 420px !important;
+    min-height: 420px !important;
     box-sizing: border-box !important;
     border-radius: 20px !important;
     box-shadow: 6px 6px 16px rgba(0,0,0,0.09), -4px -4px 12px rgba(255,255,255,0.9) !important;
@@ -77,6 +77,16 @@
     gap: 0 !important;
     justify-content: center !important;
   }
+
+  /* Fix card heading text overflow - allow 3 lines with proper spacing */
+  .story-card h4 {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+    -webkit-line-clamp: 3 !important;
+    line-clamp: 3 !important;
+    margin-bottom: 14px !important;
+    max-height: none !important;
+  }
 }
 
 @media (max-width: 430px) {
@@ -112,9 +122,19 @@
 
   /* Card adjustments */
   .story-card {
-    min-height: 340px !important;
+    height: 400px !important;
+    min-height: 400px !important;
     border-radius: 18px !important;
     box-shadow: 5px 5px 14px rgba(0,0,0,0.08), -3px -3px 10px rgba(255,255,255,0.9) !important;
+  }
+
+  /* Fix card heading text overflow */
+  .story-card h4 {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    -webkit-line-clamp: 3 !important;
+    line-clamp: 3 !important;
+    margin-bottom: 12px !important;
   }
 }
 
@@ -154,9 +174,19 @@
 
   /* Card sizing */
   .story-card {
-    min-height: 320px !important;
+    height: 380px !important;
+    min-height: 380px !important;
     border-radius: 16px !important;
     box-shadow: 4px 4px 12px rgba(0,0,0,0.08), -3px -3px 10px rgba(255,255,255,0.9) !important;
+  }
+
+  /* Fix card heading text overflow */
+  .story-card h4 {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    -webkit-line-clamp: 3 !important;
+    line-clamp: 3 !important;
+    margin-bottom: 12px !important;
   }
 }
 

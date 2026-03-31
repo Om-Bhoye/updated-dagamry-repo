@@ -58,7 +58,7 @@ export default function Home() {
           <Features />
           {/* <Courses2 /> */}
           <Facts />
-          <Events />
+          {/* <Events /> */}
           <BecomeInstractor />
           <Skills />
           <DownloadApp />
