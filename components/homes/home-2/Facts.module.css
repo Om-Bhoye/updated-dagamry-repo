@@ -104,11 +104,28 @@
     padding: 10px 16px !important;
     margin-bottom: 14px !important;
     font-size: 13px !important;
+    max-width: 100% !important;
+    width: 100% !important;
   }
 
   :global(.section-about-box .box-sub-tag > div:first-child) {
     width: 32px !important;
     height: 32px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Fix badge text overflow - allow wrapping */
+  :global(.section-about-box .box-sub-tag .sub-tag-title) {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+
+  :global(.section-about-box .box-sub-tag .sub-tag-title p) {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
   }
 
   /* Heading responsive sizing */
@@ -167,6 +184,11 @@
   :global(.section-about-box .title-content) {
     font-size: 22px !important;
   }
+
+  /* Badge text fix */
+  :global(.section-about-box .box-sub-tag .sub-tag-title p) {
+    font-size: 11px !important;
+  }
 }
 
 /* Small phones - 390px */
@@ -194,6 +216,11 @@
   :global(.section-about-box .box-img .box-agent) {
     padding: 10px 14px !important;
   }
+
+  /* Badge text fix */
+  :global(.section-about-box .box-sub-tag .sub-tag-title p) {
+    font-size: 11px !important;
+  }
 }
 
 /* Small phones - 375px */
@@ -208,5 +235,10 @@
 
   :global(.section-about-box .title-content) {
     font-size: 19px !important;
+  }
+
+  /* Badge text fix */
+  :global(.section-about-box .box-sub-tag .sub-tag-title p) {
+    font-size: 10.5px !important;
   }
 }
